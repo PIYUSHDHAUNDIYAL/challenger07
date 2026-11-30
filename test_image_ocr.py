@@ -3,7 +3,7 @@ from src.worker.transcriber import InputTranscriber
 
 processor = InputTranscriber()
 
-image_url = "https://www.w3.org/People/mimasa/test/imgformat/img/w3c_home.jpg"
+image_url = "https://ultralytics.com/images/bus.jpg"
 
 try:
     result = processor.do_english(
