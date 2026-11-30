@@ -1,0 +1,20 @@
+Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (1).wav
+Awadhi transcription: बियाहकी रेसम के पहुश था गर्मालिक उठावात ही। अवुडु यह सारा करचा उश्वात ही। अवौडु एक जीमाद बाई बाई चाचा दादा बाबा आबाजे रहात साभ प्लडबिया थी। प्लडब बाई अवुडु रेके उड़ा वाबाई बाई प्लडब प्लडबियाई।
+English translation: The wedding season was a time of great excitement. He bears all these expenses. She was living with her mother, aunt, uncle, grandfather, grandmother, and father, all of whom were from Palodia. The bride was taken away by the groom's side and the bride's side was left behind.
+------------------------------------------------------------
+
+Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (2).wav
+Awadhi transcription: ञिरओद, लर्टीखा ही हो सम्झा, कि ही हौसमा, रास्न mating con asija,冷 rep Uncle in Ladik, ही हो सम्झा, कumbs two are in with Pahan Supari, اور विरिख़ा ही कई तने,
+English translation: Nirod, Lartikha, please understand that this is the situation. Rasen is mating with Asija. Cold rep Uncle in Ladik, please understand. Two cums are in with Pahan Supari, and Virikha has many branches.
+------------------------------------------------------------
+
+Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (3).wav
+Awadhi transcription: अम्रे ही लगक लगक खोजे के भी दिया है, लगक का ही रगा है
+English translation: We have also provided the search for the child. The child is the responsibility of the mother.
+------------------------------------------------------------
+
+Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (4).wav
+Awadhi transcription: जेनम और नाम करन के रेसम महल्डी चावल सोप आग आज चीज लागता है
+English translation: The Resham Mahaldi Rice Soap by Janam and Naam Karan is very effective today.
+------------------------------------------------------------
+
