@@ -22,29 +22,59 @@ class InputTranscriber:
     def _get_whisper_model(self):
         if self._whisper_model is None:
             import whisper
+
             self._whisper_model = whisper.load_model(
                 self.model_name
             )
+
         return self._whisper_model
 
     def _translate_text(self, text: str) -> str:
-        """Translate text into English using Google Translator."""
+        """Translate text into English using Google, then MyMemory."""
+
         text = (text or "").strip()
 
         if not text:
             return ""
 
-        from deep_translator import GoogleTranslator
+        # Attempt 1: Google Translator
+        try:
+            from deep_translator import GoogleTranslator
 
-        result = GoogleTranslator(
-            source="auto",
-            target="en"
-        ).translate(text)
+            result = GoogleTranslator(
+                source="auto",
+                target="en"
+            ).translate(text)
 
-        return (result or "").strip()
+            if result and result.strip():
+                return result.strip()
+
+        except Exception as exc:
+            print(f"Google Translator failed: {exc}")
+
+        # Attempt 2: MyMemory fallback
+        try:
+            from deep_translator import MyMemoryTranslator
+
+            result = MyMemoryTranslator(
+                source="auto",
+                target="en"
+            ).translate(text)
+
+            if result and result.strip():
+                return result.strip()
+
+        except Exception as exc:
+            print(f"MyMemory Translator failed: {exc}")
+
+        raise RuntimeError(
+            "Both Google Translator and MyMemory failed. "
+            "Check your internet connection or try again later."
+        )
 
     def _transcribe_audio(self, audio_url: str) -> str:
         """Transcribe audio and translate speech into English."""
+
         parsed = urlparse(audio_url)
 
         if parsed.scheme in ("http", "https"):
@@ -54,11 +84,15 @@ class InputTranscriber:
                 audio_path = os.path.join(
                     temp_dir, f"audio{suffix}"
                 )
+
                 urlretrieve(audio_url, audio_path)
 
                 result = self._get_whisper_model().transcribe(
-                    audio_path, task="translate"
+                    audio_path,
+                    task="translate",
+                    fp16=False
                 )
+
         else:
             audio_path = Path(audio_url).expanduser()
 
@@ -68,13 +102,17 @@ class InputTranscriber:
                 )
 
             result = self._get_whisper_model().transcribe(
-                str(audio_path), task="translate"
+                str(audio_path),
+                task="translate",
+                fp16=False
             )
 
         text = result.get("text", "").strip()
 
         if not text:
-            raise RuntimeError("Whisper returned no transcription.")
+            raise RuntimeError(
+                "Whisper returned no transcription."
+            )
 
         return text
 
@@ -115,16 +153,21 @@ class InputTranscriber:
                 image = img.convert("RGB")
 
         else:
-            raise ValueError("Provide image_path or image_url.")
+            raise ValueError(
+                "Provide image_path or image_url."
+            )
 
         if self._ocr_reader is None:
             import easyocr
+
             self._ocr_reader = easyocr.Reader(
-                ["en", "hi"], gpu=False
+                ["en", "hi"],
+                gpu=False
             )
 
         results = self._ocr_reader.readtext(
-            np.array(image), detail=0
+            np.array(image),
+            detail=0
         )
 
         return " ".join(results).strip()
@@ -139,18 +182,23 @@ class InputTranscriber:
     ) -> str:
         """Process text, audio, image, or image-plus-audio."""
 
-        kind = input_type.strip().lower()
+        kind = (input_type or "").strip().lower()
 
+        # Text -> English
         if kind == "text":
             if raw_text is None:
                 raise ValueError("raw_text is required.")
+
             return self._translate_text(raw_text)
 
+        # Audio -> English speech translation
         if kind == "audio":
             if not audio_url:
                 raise ValueError("audio_url is required.")
+
             return self._transcribe_audio(audio_url)
 
+        # Image -> OCR text -> English
         if kind == "image":
             extracted_text = self._extract_image_text(
                 image_path=image_path,
@@ -162,6 +210,7 @@ class InputTranscriber:
 
             return self._translate_text(extracted_text)
 
+        # Image + audio
         if kind == "image_audio":
             if not audio_url:
                 raise ValueError(
@@ -170,21 +219,26 @@ class InputTranscriber:
 
             if not image_path and not image_url:
                 raise ValueError(
-                    "Provide image_path or image_url for image_audio."
+                    "Provide image_path or image_url "
+                    "for image_audio."
                 )
 
             image_text = self._extract_image_text(
                 image_path=image_path,
                 image_url=image_url
             )
+
             audio_text = self._transcribe_audio(audio_url)
 
             parts = []
 
             if image_text:
+                translated_image = self._translate_text(
+                    image_text
+                )
+
                 parts.append(
-                    "Text from image: "
-                    + self._translate_text(image_text)
+                    "Text from image: " + translated_image
                 )
 
             if audio_text:

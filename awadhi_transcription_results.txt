@@ -1,11 +1,11 @@
 Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (1).wav
-Awadhi transcription: ब्याह के रेसम के पूँश था गर मालीक उठावाते हैं और सारा करचा उनहीं उठावाते हैं अब एक जीमाद बाई भाप चाचा दादा बाभा अबाजे रहान साभ मलड़ ब्याते हैं
-English translation: It was the custom of marriage that the groom's family would bear all the expenses. Now, a young woman, her maternal uncle, paternal uncle, grandfather, and father are all living together and sharing the expenses.
+Awadhi transcription: बियाग के रेसम के पूश था गर मालीक उठावाते हैं और सारा करचा उने उठावाते हैं अब एक जीमाद बाई, बाई, चाचा, दादा, बाबा अबाजे, रहान साब मलः भियाते हैं अब सारे काम का बहुत अच्छी निभावावावावावाते हैं तो उसे कोनो ब्रगार के मझ्च्ट्नाम। उनकोनो के रख्ली एप हूँएं अनकोनो उनके बजजग्द्यदि मजनामी हूँएं नहीं तो अगर कोनो चीज के बिवस थाता हैं तो बवाद लग, तो बवाद लग, गाली जएके ताहाथी की चाल अच्छा नाइ करे है।
+English translation: If the owner bears the expenses of the wedding and covers all the costs, then a respectable lady, aunt, uncle, grandfather, father, or a distinguished gentleman can perform the wedding. They handle all the responsibilities very well, so they are considered the best for this role. If they have a good reputation, they will be respected. If they do not have a good reputation, then even if they have good intentions, they will be criticised. If they are criticised, they will be insulted, and the behaviour of the person insulting them will not be good.
 ------------------------------------------------------------
 
 Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (2).wav
-Awadhi transcription: ammentā ,ärRAVOR
-English translation: ammentā ,ärRAVOR
+Awadhi transcription: और क सुबगा से, उटार होगी आपयत लयक, और सोचा में साध वीइघा. भी ले�す. खगा,
+English translation: And, fortunately, the objection will be withdrawn, and peace will prevail in the mind. Also take it. Khaga,
 ------------------------------------------------------------
 
 Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (3).wav
@@ -15,6 +15,6 @@ English translation: We have also provided the search for the child. The child i
 
 Audio file: data/voice_dataset/voice dataset/awadhi voice/audio (4).wav
 Awadhi transcription: जेनम और नाम करन के रेसम महल्डी चावल सोप आग आज चीज लागता है
-English translation: The Resham Mahaldi rice soap from Janam and Naam Karan is still effective today.
+English translation: The Resham Mahaldi Rice Soap by Janam and Naam Karan is very effective today.
 ------------------------------------------------------------
 
